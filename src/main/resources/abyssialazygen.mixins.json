@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.oai.abyssialazygen.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "abyssialazygen.refmap.json",
+  "mixins": [
+    "OceanChunkGeneratorMixin",
+    "CaveNetworkMixin",
+    "VanillaTerrainFallbackMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

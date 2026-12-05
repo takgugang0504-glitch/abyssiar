@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mixins]]
+config="abyssialazygen.mixins.json"
+
+[[mods]]
+modId="abyssialazygen"
+version="${mod_version}"
+displayName="Abyssia LazyGen"
+authors="OpenAI"
+description='''Abyssia 1.1.0 vertical cave-generation scheduler addon. Keeps the original Abyssia JAR unchanged.'''
+
+[[dependencies.abyssialazygen]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.abyssialazygen]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.abyssialazygen]]
+modId="abyssia"
+type="required"
+versionRange="[1.1.0,1.2.0)"
+ordering="AFTER"
+side="BOTH"
