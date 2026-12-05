@@ -1,6 +1,9 @@
+
 name: Build Abyssia LazyGen
 
-on: [push, workflow_dispatch]
+on:
+  push:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,18 +22,6 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: 프로젝트 위치 확인
-        id: project
-        run: |
-          if [ -f build.gradle ]; then
-            echo "dir=." >> "$GITHUB_OUTPUT"
-          elif [ -f AbyssiaLazyGen-1.21.1/build.gradle ]; then
-            echo "dir=AbyssiaLazyGen-1.21.1" >> "$GITHUB_OUTPUT"
-          else
-            echo "build.gradle을 찾을 수 없습니다."
-            exit 1
-          fi
-
       - name: Gradle 설정
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -38,10 +29,10 @@ jobs:
 
       - name: JAR 빌드
         run: gradle build --no-daemon
-        working-directory: ${{ steps.project.outputs.dir }}
-     - name: JAR 파일 업로드
+
+      - name: JAR 파일 업로드
         uses: actions/upload-artifact@v4
         with:
-          name: AbyssiaLazyGen
-          path: '**/build/libs/*.jar'
+          name: AbyssiaLazyGen-0.2.0-alpha
+          path: build/libs/*.jar
           if-no-files-found: error
