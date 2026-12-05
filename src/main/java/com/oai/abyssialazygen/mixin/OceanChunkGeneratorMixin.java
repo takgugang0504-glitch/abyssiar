@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = OceanChunkGenerator.class, remap = false)
 public abstract class OceanChunkGeneratorMixin {
-    @Inject(method = "applyCarvers", at = @At("HEAD"), remap = true)
+    @Inject(method = "applyCarvers", at = @At("HEAD"), remap = false)
     private void abyssialazygen$beginContext(
             WorldGenRegion region,
             long seed,
@@ -37,7 +37,7 @@ public abstract class OceanChunkGeneratorMixin {
         WorldgenContext.enter(region.getLevel(), seed);
     }
 
-    @Inject(method = "applyCarvers", at = @At("RETURN"), remap = true)
+    @Inject(method = "applyCarvers", at = @At("RETURN"), remap = false)
     private void abyssialazygen$endContext(
             WorldGenRegion region,
             long seed,
@@ -59,7 +59,7 @@ public abstract class OceanChunkGeneratorMixin {
                     target = "Lcom/abyssia/worldgen/cave/CaveGenerator;generate(Lcom/abyssia/worldgen/cave/CaveNetwork;Lnet/minecraft/world/level/chunk/ChunkAccess;)V",
                     remap = false
             ),
-            remap = true,
+            remap = false,
             require = 1
     )
     private static void abyssialazygen$splitInitialCaves(CaveNetwork network, ChunkAccess chunk) {
@@ -91,7 +91,7 @@ public abstract class OceanChunkGeneratorMixin {
                     target = "Lcom/abyssia/worldgen/terrain/VanillaTerrainFallback;apply(Lnet/minecraft/world/level/chunk/ChunkAccess;)V",
                     remap = false
             ),
-            remap = true,
+            remap = false,
             require = 1
     )
     private static void abyssialazygen$upperFallbackOnly(ChunkAccess chunk) {
